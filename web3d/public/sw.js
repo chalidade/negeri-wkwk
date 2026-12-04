@@ -1,10 +1,10 @@
 // Service worker Negeri Wkwk: simpan aset game di HP supaya bisa dibuka tanpa internet
 // (mode main bareng tanpa internet butuh ini). Halaman: coba jaringan dulu, cadangannya simpanan.
 // Aset ber-hash dari Vite: ambil dari simpanan dulu, karena isinya tidak pernah berubah.
-const CACHE = "wkwk-v2";
+const CACHE = "wkwk-v3";
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/manifest.webmanifest", "/favicon.svg"])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./manifest.webmanifest", "./favicon.svg"])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -23,10 +23,10 @@ self.addEventListener("fetch", (e) => {
       fetch(req)
         .then((res) => {
           const salin = res.clone();
-          caches.open(CACHE).then((c) => c.put("/", salin));
+          caches.open(CACHE).then((c) => c.put("./", salin));
           return res;
         })
-        .catch(() => caches.match("/").then((r) => r || Response.error())),
+        .catch(() => caches.match("./").then((r) => r || Response.error())),
     );
     return;
   }

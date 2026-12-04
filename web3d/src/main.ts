@@ -164,7 +164,7 @@ function homeScreen(): void {
         h(
           "div",
           { class: "home-top" },
-          h("div", { class: "judul" }, h("img", { class: "logo-img", src: "/logo.webp", alt: "Negeri Wkwk", width: 1100, height: 547 }), h("div", { class: "tagline" }, "Monopoli rakyat lawan Rezim")),
+          h("div", { class: "judul" }, h("img", { class: "logo-img", src: "./logo.webp", alt: "Negeri Wkwk", width: 1100, height: 547 }), h("div", { class: "tagline" }, "Monopoli rakyat lawan Rezim")),
           h("button", { class: "icon", "aria-label": "Cara main", onclick: () => showHelp() }, ic("tanya")),
         ),
         h(
@@ -222,7 +222,7 @@ function homeScreen(): void {
           ic("warga"),
           "Main bareng teman",
         ),
-        h("div", { class: "catatan small" }, "Game satire fiksi. Tidak mewakili lembaga, partai, atau tokoh nyata. ", h("a", { href: `${diAplikasi() ? WEB_URL : ""}/privasi.html`, target: "_blank", rel: "noopener" }, "Kebijakan privasi")),
+        h("div", { class: "catatan small" }, "Game satire fiksi. Tidak mewakili lembaga, partai, atau tokoh nyata. ", h("a", { href: diAplikasi() ? `${WEB_URL}/privasi.html` : "./privasi.html", target: "_blank", rel: "noopener" }, "Kebijakan privasi")),
       ),
     ),
   );
@@ -266,7 +266,7 @@ async function boot(): Promise<void> {
 function daftarkanSW(): void {
   // di aplikasi Android aset sudah ada di dalam paketnya, service worker tidak diperlukan
   if (!("serviceWorker" in navigator) || import.meta.env.DEV || diAplikasi() || new URLSearchParams(location.search).has("debug")) return;
-  navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+  navigator.serviceWorker.register("./sw.js").catch(() => undefined);
 }
 
 void boot();

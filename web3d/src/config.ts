@@ -2,7 +2,7 @@
 // "p2p" (bawaan): tanpa server sendiri. HP tuan rumah menjalankan permainan; lewat internet pesannya dititipkan ke server penghubung (RELAY_URLS).
 // "supabase": jalur lama lewat Supabase. Kodenya tetap disimpan, aktifkan dengan VITE_BACKEND=supabase saat build.
 /** Alamat publik versi web: link undangan selalu ke sini, juga saat dibagikan dari aplikasi Android. */
-export const WEB_URL = "https://negeri-wkwk.vercel.app";
+export const WEB_URL = "https://play.covatom.com/negeri-wkwk";
 
 /** Berjalan di dalam aplikasi Android (Capacitor), bukan di peramban. */
 export const diAplikasi = (): boolean =>

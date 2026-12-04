@@ -38,7 +38,7 @@ const pesanGalat = (e: unknown) => (e instanceof ApiError || e instanceof Error 
 const kembali = (aksi: () => void) => h("button", { class: "icon", "aria-label": "Kembali", onclick: aksi }, ic("kiri"));
 
 /** Link undangan yang bisa dikirim lewat WA: membuka game dan langsung bergabung. */
-const linkRoom = (kode: string) => `${diAplikasi() ? WEB_URL : location.origin}/?gabung=${kode}`;
+const linkRoom = (kode: string) => `${diAplikasi() ? `${WEB_URL}/` : location.origin + location.pathname}?gabung=${kode}`;
 
 /** Salin teks: di aplikasi Android pakai plugin, di peramban pakai clipboard biasa. */
 export async function salin(teks: string): Promise<void> {

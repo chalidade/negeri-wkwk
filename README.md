@@ -2,7 +2,7 @@
 
 Monopoli satire online: rakyat satu tim menumbangkan Rezim. Game fiksi, tidak mewakili lembaga, partai, atau tokoh nyata.
 
-Main di browser: https://negeri-wkwk.vercel.app
+Main di browser: https://play.covatom.com/negeri-wkwk/ (cadangan: https://negeri-wkwk.vercel.app)
 
 ## Cara main singkat
 
